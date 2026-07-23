@@ -1,0 +1,22 @@
+# Dependencies — huge, and regenerated from package.json via "npm install"
+node_modules/
+
+# Secrets — never commit real credentials or API keys
+.env
+.env.local
+server/.env
+client/.env
+
+# Build output
+client/dist/
+server/dist/
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

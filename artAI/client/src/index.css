@@ -1,0 +1,129 @@
+/* ===== Design tokens =====
+   Palette drawn from the subject itself: deep maroon like natural clay/lac
+   dye used in Lipan mirror-work, marigold from festival colors, warm ivory
+   background like unglazed clay. */
+:root {
+  --bg: #FAF5EC;
+  --surface: #FFFFFF;
+  --surface-sunken: #F1E8D8;
+  --text: #2B2420;
+  --text-muted: #746657;
+  --primary: #7A2E3D;
+  --primary-dark: #5C1F2B;
+  --accent: #D89B2C;
+  --accent-soft: #F3DFA8;
+  --indigo: #2E3A59;
+  --success: #3B6D11;
+  --danger: #A32D2D;
+  --border: #E4D8C3;
+  --radius: 10px;
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.5em;
+  color: var(--text);
+}
+
+h1 { font-size: 2.6rem; font-weight: 500; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 22px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); text-decoration: none; }
+.btn-outline { background: transparent; border-color: var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; text-decoration: none; }
+.btn-accent { background: var(--accent); color: var(--primary-dark); }
+.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.input, select, textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+.input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
+.field { margin-bottom: 16px; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge-processing { background: var(--accent-soft); color: #7a5a0a; }
+.badge-completed { background: #dcecc9; color: var(--success); }
+.badge-cancelled { background: #f7d6d6; color: var(--danger); }
+
+.page { padding: 48px 0 80px; min-height: 60vh; }
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 2rem; }
+  .container { padding: 0 16px; }
+}
